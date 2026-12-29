@@ -1,5 +1,14 @@
 # Project Progress - SAM_Mollier (2026-Q4)
 
+## Q4 release merged into master (SAM_Mollier#13) - 2026-12-29
+
+- **PR/status:** [SAM_Mollier#13](https://github.com/SAM-BIM/SAM_Mollier/pull/13) merged into `master` at `c046e8fa06ea59fecf086d9c4fef68d69f90d5e1` on 2026-12-29.
+- **Work:** promoted `release/2026-Q4` (`d80bdacde71910f7235ae608eaec392664d14eaa`) into `master` with a merge commit. The merge tree equals the release tree.
+- **Decisions:** the release branch is `sow/2026-Q4` without the internal agent and continuity files; other internal-looking documentation is retained, and non-essential documentation housekeeping is deferred to Q1 (owner, 2026-12-29).
+- **Validation:** push-to-`master` runs on the merge commit: [Build (Windows) success](https://github.com/SAM-BIM/SAM_Mollier/actions/runs/52542100326).
+- **Remaining gaps:** Not done, as instructed: installer, tags, publication, deployment, quarter freeze, Q1 bootstrap. `sow/2026-Q4` and `release/2026-Q4` are kept.
+- **Follow-up:** none for this merge. Installer, tags and publication remain a separate owner decision.
+
 ## Q4 agent instructions rollout closeout - 2026-10-12
 
 - SAM-BIM/SAM_Mollier#11 merged as `9b54f295d5af25ab824b6979e2d7dad458c29d81` (merge commit pinned to approved head `3778580b9e57a8ebd30d85e42698313c3472c189`; base `sow/2026-Q4` `2b99d895d97683e03be63a2ab2fabafa7e3c0f69`; validated content `3a8741346c149fc7c370dcdb38ff1d60d89ca630`). Owner-authorized 2026-10-12 after an independent review (`AGENT_ROLLOUT_REVIEW_2026-10-12.md`, local to the owner's workspace, not committed).

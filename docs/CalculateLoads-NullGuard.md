@@ -5,7 +5,7 @@ Validated content SHA: `19b7fe0b400d88041ddbe109d9da22010c955015` (`fix: guard o
 
 ## Current status
 
-Open for owner review. Implementation complete, locally validated, not merged. No correction to `19b7fe0` was needed.
+Open for owner review. Implementation complete, locally validated including a live headless Rhino 8 + Grasshopper host test, not merged. No correction to `19b7fe0` was needed.
 
 ## Work completed
 
@@ -19,7 +19,7 @@ Open for owner review. Implementation complete, locally validated, not merged. N
 
 - Kept the fix as a one-line guard in the existing condition rather than restructuring `SolveInstance`.
 - Exact pressure equality (`!=`) is existing behavior and was left unchanged per task scope.
-- A live Rhino/Grasshopper host reproduction was not run; a standalone `GH_Component` harness cannot construct the component outside the host and hung. Root cause and edge cases were verified by source/control-flow inspection and build.
+- A standalone `GH_Component` harness outside the host cannot construct the component and hung; live verification was done in a real headless Rhino 8 + Grasshopper host using McNeel `Rhino.Testing` in a temporary project outside the repository. `%APPDATA%\Grasshopper\Libraries\SAM.ghlink` was temporarily redirected to the worktree `build\` directory for the run and then restored byte-for-byte (SHA-256 verified); installed `%APPDATA%\SAM` was not modified.
 
 ## Files changed
 
@@ -32,6 +32,7 @@ Open for owner review. Implementation complete, locally validated, not merged. N
 - `dotnet build SAM_Mollier.sln -c Release --nologo -v:m` with `APPDATA` set to a temporary directory (so PostBuild copies went to temp, not installed `%APPDATA%\SAM`): Build succeeded, 0 errors, 25 pre-existing warnings.
 - `dotnet test SAM.Core.Mollier.Tests\SAM.Core.Mollier.Tests.csproj -c Release --no-build`: Passed 22, Failed 0, Skipped 0.
 - Installed `%APPDATA%\SAM\SAM.Analytical.Grasshopper.Mollier.dll` verified unchanged (timestamp unchanged; build output written to temp APPDATA and repo `build\`).
+- Live headless Rhino 8 + Grasshopper host test (machine-local temporary project `C:\Users\michal\AppData\Local\Temp\opencode\mollier-null-guard\RhinoTest`, `dotnet test RhinoTest.csproj --nologo -v:minimal`): **6/6 passed** with the worktree-built `SAM.Analytical.Grasshopper.Mollier.gha` (SHA-256 `5C62105D734F9DB86C0D0B4E13424C4A9F4BC932812D17D6007F18704D95F4A7`) loaded by Grasshopper from the worktree build path and emitted by `ComponentGuid`. Real Grasshopper `CollectData`/`ComputeData` cases: both inputs missing, only inside missing, only outside missing (no exception, no runtime errors, infiltration outputs 0), both present with equal pressure (no errors, outputs set), both present with different pressure (existing error message and early return, no outputs).
 - Three independent review passes:
   1. Bug/behavior: PASS — base source at `c3957d9` normalizes missing inputs to `null` then dereferences `inside.Pressure`/`outside.Pressure`; the guard prevents the `NullReferenceException`.
   2. Edge cases: PASS — both null, only inside present, only outside present skip the pressure check and infiltration; both present with equal pressure keeps the existing infiltration path; both present with different pressure keeps the existing error and early return.
@@ -40,7 +41,7 @@ Open for owner review. Implementation complete, locally validated, not merged. N
 
 ## Unresolved issues, risks, blockers
 
-- No live Rhino/Grasshopper host test was run; hosted CI is the remaining check. No known product risk.
+- No known product risk. Hosted CI on the final record commit remains the last check; `build` and `spdx` passed on the prior head `650f004`.
 
 ## Recommended next step
 

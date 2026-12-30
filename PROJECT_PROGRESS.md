@@ -4,6 +4,16 @@ Last updated: 2026-12-30. Active quarter: `sow/2027-Q1`. Frozen quarter: `sow/20
 
 This file starts the 2027-Q1 record. It does not repeat Q4 history: read the frozen Q4 record with `git show fd59a6ccbdce8bfe212d2574f2d358f01b9ca788:PROJECT_PROGRESS.md`.
 
+## Closeout: SAM_Mollier#18 (core formula follow-ups) - 2026-12-30
+
+- **PR/status:** [SAM_Mollier#18](https://github.com/SAM-BIM/SAM_Mollier/pull/18) merged into `sow/2027-Q1` as `4dc8981c1d14a2c460ef0c9e4db463608a760351` on 2026-12-30, on the owner's instruction. Original base `71af0e4f7f676c3d1de4d29b9aa7966fc93f2176`; validated content SHA `b1f4c9cd8a228dbb1b2356f07e3d0fda6e1b45fa`; PR head after merging updated `sow/2027-Q1` `46e923dc9c7944c71dc23f9f9977d8288f53ceda`.
+- **Work:** fixed BUG-03/04/05/06: `PickupTemperature(sfp, density, cp)` now uses `sfp / (density * cp)`; `SpecificHeatCapacity_Water` multiplies each coefficient by `Pow(T, n)`; `RelativeHumidity_ByPartialVapourPressure` returns percent (and `RelativeHumidity_ByDryBulbTemperature` inherits it) with unit docs; `SaturationDiagramPoint` returns null for negative input and fixes the zero-humidity infinite loop while leaving positive results unchanged. Replaced the two tests that pinned the old PickupTemperature formula.
+- **Files changed:** `SAM_Mollier/SAM.Core.Mollier/Query/PickupTemperature.cs`, `SpecificHeatCapacity.cs`, `RelativeHumidity.cs`, `SaturationDiagramPoint.cs`; `SAM.Core.Mollier.Tests/Query/PickupTemperatureTests.cs`; new `SAM.Core.Mollier.Tests/Query/CoreFormulaFollowupTests.cs`; PR record `docs/CoreFormulaFollowups.md`.
+- **Decisions/assumptions:** behavior note — `UpdateProcesses` uses the one-argument PickupTemperature overload, so AHU results move by about 1% of the fan temperature rise. Left report-only owner decisions unchanged: `CoolingProcess_ByEnthalpyDifference` ignores `efficiency`; wet-bulb methods remain different.
+- **Validation:** local pre-fix 7 failed/37 passed (zero-humidity saturation timed out at 5 s); post-fix 45 passed on content `b1f4c9c`; pre-merge combined check with #17/#19 63 passed. Hosted PR checks at head `46e923d` (after merging updated `sow/2027-Q1`): `build` pass (2m26s), log shows "Run tests" ran 63 passed; `spdx` pass (4s). Post-merge `sow/2027-Q1` build run [52753273295](https://github.com/SAM-BIM/SAM_Mollier/actions/runs/52753273295) passed, 63 tests passed at `4dc8981c`. This closeout is docs-only `[skip ci]`; no post-closeout build is triggered.
+- **Remaining gaps/risks:** report-only owner decisions listed above; none known for these fixes.
+- **Exact next step:** merge #19 (updated from `sow/2027-Q1` so CI runs its tests and shows both test projects).
+
 ## Closeout: SAM_Mollier#17 (JSON round trips preserve derived fields) - 2026-12-30
 
 - **PR/status:** [SAM_Mollier#17](https://github.com/SAM-BIM/SAM_Mollier/pull/17) merged into `sow/2027-Q1` as `f700610f8053d05a304a79b0a18cc99d1f5f71d9` on 2026-12-30, on the owner's instruction. Base `71af0e4f7f676c3d1de4d29b9aa7966fc93f2176`; validated content SHA `93f4feeb62c4a41bf34a15ca471ab55d6fc2e5f2`; final PR head `b67ac4a5b472a28d2197c4c597fcdaf9ea170553`.

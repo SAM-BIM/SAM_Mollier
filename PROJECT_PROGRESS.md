@@ -1,8 +1,18 @@
 # Project progress: SAM_Mollier (2027-Q1)
 
-Last updated: 2026-12-29. Active quarter: `sow/2027-Q1`. Frozen quarter: `sow/2026-Q4`.
+Last updated: 2026-12-30. Active quarter: `sow/2027-Q1`. Frozen quarter: `sow/2026-Q4`.
 
 This file starts the 2027-Q1 record. It does not repeat Q4 history: read the frozen Q4 record with `git show fd59a6ccbdce8bfe212d2574f2d358f01b9ca788:PROJECT_PROGRESS.md`.
+
+## Closeout: SAM_Mollier#16 (wet-bulb to dry-bulb inverse) - 2026-12-30
+
+- **PR/status:** [SAM_Mollier#16](https://github.com/SAM-BIM/SAM_Mollier/pull/16) merged into `sow/2027-Q1` as `4fe971b1173bc9046dce99cc222fd8952803bd6d` on 2026-12-30, on the owner's instruction. Base `ed8a7246df3f90f7c894b6e4863aec05840429b1`; validated content SHA `e62c647e4ad16503eb096533cd884a82e545d66b`; final PR head `a08c6afbd51de7b75511d68051e4ddba0958c36c`.
+- **Work:** fixed `Query.DryBulbTemperature_ByWetBulbTemperatureAndHumidityRatio` in `SAM_Mollier/SAM.Core.Mollier/Query/DryBulbTemperature.cs`. The method used the ASHRAE IP formula (1093/0.556/0.240/0.444) with SI Celsius/Pa inputs; `30/20/101325` returned 38.4757 °C. It now exactly inverts the SI `HumidityRatio_ByWetBulbTemperature` equations for both `Twb >= 0` and `Twb < 0`, with NaN/Infinity/zero-denominator guards. Added SPDX/copyright header to the changed C# file. Added 14 round-trip/boundary/NaN tests in `SAM.Core.Mollier.Tests/Query/DryBulbTemperatureByWetBulbTemperatureAndHumidityRatioTests.cs`. No API/parameter/unit change; no unrelated source changed.
+- **Files changed:** `SAM_Mollier/SAM.Core.Mollier/Query/DryBulbTemperature.cs`; new `SAM.Core.Mollier.Tests/Query/DryBulbTemperatureByWetBulbTemperatureAndHumidityRatioTests.cs`; PR record `docs/WetBulbDryBulbInverse.md`. This closeout is the only additional `PROJECT_PROGRESS.md` change.
+- **Decisions/assumptions:** kept the existing SI wet-bulb correlation as the source of truth and solved it algebraically; kept the PR single-defect and left other deep-review findings as separate follow-ups recorded in the machine-local ledger `C:\Users\michal\Documents\GitHub\SAM-BIM\SAM_Mollier-deep-review-findings-2026-12-30.md`.
+- **Validation:** local `git show --check` and `git diff --check` clean; `dotnet build SAM_Mollier.sln -c Release --nologo -v:m` (temporary `APPDATA`, installed `%APPDATA%\SAM` untouched) 0 errors/25 pre-existing warnings; `dotnet test SAM.Core.Mollier.Tests\SAM.Core.Mollier.Tests.csproj -c Release --no-build --nologo -v:m` 36/36 passed (22 existing + 14 new); post-fix harness returned 30.0000 °C; 3 independent review passes accepted (orchestrator plus two fresh Glimmer IQ2_XS 32K high sessions); GitHub checks at final PR head: `build` pass, `spdx` pass.
+- **Remaining gaps/risks:** none known for this fix. Other confirmed deep-review defects are recorded in the machine-local ledger as follow-ups and are not part of this PR. This closeout is a docs-only `[skip ci]` commit; no post-closeout build is triggered.
+- **Exact next step:** continue from `sow/2027-Q1`; handle the separate deep-review follow-ups outside this closeout. No open follow-up for #16.
 
 ## Closeout: SAM_Mollier#15 (CalculateLoads optional-input null guard) - 2026-12-29
 

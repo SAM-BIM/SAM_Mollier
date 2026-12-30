@@ -44,7 +44,7 @@ namespace SAM.Geometry.Mollier
             }
         }
 
-        public bool FromJsonObject(JsonObject jObject)
+        public override bool FromJsonObject(JsonObject jObject)
         {
             if(!base.FromJsonObject(jObject))
             {
@@ -59,7 +59,7 @@ namespace SAM.Geometry.Mollier
             return true;
         }
         
-        public JsonObject ToJsonObject()
+        public override JsonObject ToJsonObject()
         {
             JsonObject result = base.ToJsonObject();
             if(result == null)

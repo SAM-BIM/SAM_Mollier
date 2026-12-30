@@ -56,9 +56,9 @@ namespace SAM.Core.Mollier
             }
         }
 
-        public virtual bool FromJsonObject(JsonObject jObject)
+        public override bool FromJsonObject(JsonObject jObject)
         {
-            bool result = FromJsonObject(jObject);
+            bool result = base.FromJsonObject(jObject);
             if(!result)
             {
                 return result;
@@ -77,7 +77,7 @@ namespace SAM.Core.Mollier
             return result;
         }
 
-        public virtual JsonObject ToJsonObject()
+        public override JsonObject ToJsonObject()
         {
             JsonObject result = base.ToJsonObject();
             if(result == null)

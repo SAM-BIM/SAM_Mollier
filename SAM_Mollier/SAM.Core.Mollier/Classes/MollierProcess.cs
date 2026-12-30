@@ -36,7 +36,7 @@ namespace SAM.Core.Mollier
             mollierPoints[1] = new MollierPoint(Start.DryBulbTemperature - (dryBulbTemperatureDifference * factor), Start.HumidityRatio - (humidityRatioDifference * factor), Start.Pressure);
         }
 
-        public virtual bool FromJsonObject(JsonObject jObject)
+        public override bool FromJsonObject(JsonObject jObject)
         {
             bool result = base.FromJsonObject(jObject);
             if (!result)
@@ -47,7 +47,7 @@ namespace SAM.Core.Mollier
             return result;
         }
 
-        public virtual JsonObject ToJsonObject()
+        public override JsonObject ToJsonObject()
         {
             JsonObject result = base.ToJsonObject();
             if(result == null)

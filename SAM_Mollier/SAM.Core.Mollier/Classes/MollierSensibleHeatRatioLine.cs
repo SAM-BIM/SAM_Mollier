@@ -24,6 +24,12 @@ namespace SAM.Core.Mollier
             }
         }
 
+        public MollierSensibleHeatRatioLine(JsonObject jObject)
+            :base(jObject)
+        {
+
+        }
+
         public double SensibleHeatRatio
         {
             get
@@ -32,7 +38,7 @@ namespace SAM.Core.Mollier
             }
         }
 
-        public virtual bool FromJsonObject(JsonObject jObject)
+        public override bool FromJsonObject(JsonObject jObject)
         {
             bool result = base.FromJsonObject(jObject);
             if (!result)
@@ -48,7 +54,7 @@ namespace SAM.Core.Mollier
             return result;
         }
 
-        public virtual JsonObject ToJsonObject()
+        public override JsonObject ToJsonObject()
         {
             JsonObject result = base.ToJsonObject();
             if(result == null)

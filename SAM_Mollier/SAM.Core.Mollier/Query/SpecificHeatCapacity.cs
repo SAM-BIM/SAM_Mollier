@@ -1,4 +1,6 @@
-﻿namespace SAM.Core.Mollier
+﻿// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (c) 2020-2026 Michal Dengusiak & Jakub Ziolkowski and contributors
+namespace SAM.Core.Mollier
 {
     public static partial class Query
     {
@@ -14,7 +16,7 @@
                 return double.NaN;
             }
 
-            return System.Math.Pow(0.000000000511 * temperature, 4) - System.Math.Pow(0.00000019 * temperature, 3) + System.Math.Pow(0.0000351 * temperature, 2) - 0.00209 * temperature + 4.22;
+            return 0.000000000511 * System.Math.Pow(temperature, 4) - 0.00000019 * System.Math.Pow(temperature, 3) + 0.0000351 * System.Math.Pow(temperature, 2) - 0.00209 * temperature + 4.22;
         }
 
         /// <summary>

@@ -1,4 +1,6 @@
-﻿namespace SAM.Core.Mollier
+﻿// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (c) 2020-2026 Michal Dengusiak & Jakub Ziolkowski and contributors
+namespace SAM.Core.Mollier
 {
     public static partial class Query
     {
@@ -76,6 +78,13 @@
             return System.Math.Min(1, pressureRatio / SaturationVapourPressure(dryBulbTemperature)) * 100;
         }
 
+        /// <summary>
+        /// Calculates relative humidity from dry bulb temperature, relative humidity and pressure.
+        /// </summary>
+        /// <param name="dryBulbTemperature">Dry Bulb Temperature [°C]</param>
+        /// <param name="relativeHumidity">Relative Humidity (0 - 100) [%]</param>
+        /// <param name="pressure">Atmospheric pressure [Pa]</param>
+        /// <returns>Relative Humidity (0 - 100) [%]</returns>
         public static double RelativeHumidity_ByDryBulbTemperature(double dryBulbTemperature, double relativeHumidity, double pressure)
         {
             if(double.IsNaN(dryBulbTemperature) || double.IsNaN(relativeHumidity) || double.IsNaN(pressure))
@@ -98,6 +107,12 @@
             return RelativeHumidity_ByPartialVapourPressure(partialVapourPressure, saturationVapourPressure);
         }
 
+        /// <summary>
+        /// Calculates relative humidity from partial and saturation vapour pressures.
+        /// </summary>
+        /// <param name="partialVapourPressure">Partial Vapour Pressure [Pa]</param>
+        /// <param name="saturationVapourPressure">Saturation Vapour Pressure [Pa]</param>
+        /// <returns>Relative Humidity (0 - 100) [%]</returns>
         public static double RelativeHumidity_ByPartialVapourPressure(double partialVapourPressure, double saturationVapourPressure)
         {
             if(double.IsNaN(partialVapourPressure) || double.IsNaN(saturationVapourPressure))
@@ -110,7 +125,7 @@
                 return 0;
             }
 
-            return partialVapourPressure / saturationVapourPressure;
+            return partialVapourPressure / saturationVapourPressure * 100;
         }
 
 

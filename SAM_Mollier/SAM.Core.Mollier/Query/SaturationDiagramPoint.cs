@@ -1,10 +1,12 @@
-﻿namespace SAM.Core.Mollier
+﻿// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (c) 2020-2026 Michal Dengusiak & Jakub Ziolkowski and contributors
+namespace SAM.Core.Mollier
 {
     public static partial class Query
     {
         public static MollierPoint SaturationDiagramPoint(double dryBulbTemperature, double humidityRatio, double pressure)
         {
-            if (double.IsNaN(dryBulbTemperature) || double.IsNaN(humidityRatio) || double.IsNaN(pressure))
+            if (double.IsNaN(dryBulbTemperature) || double.IsNaN(humidityRatio) || double.IsNaN(pressure) || humidityRatio < 0)
             {
                 return null;
             }
@@ -12,9 +14,14 @@
             double diagramTempearture = DiagramTemperature(dryBulbTemperature, humidityRatio, pressure);
 
             double saturationHumidityRatio = SaturationHumidityRatio(diagramTempearture, pressure);
-            if (double.IsNaN(saturationHumidityRatio))
+            if (double.IsNaN(saturationHumidityRatio) || double.IsInfinity(saturationHumidityRatio) || saturationHumidityRatio <= 0)
             {
                 return null;
+            }
+
+            if (humidityRatio == 0)
+            {
+                humidityRatio = saturationHumidityRatio;
             }
 
             while (saturationHumidityRatio - humidityRatio > 0)

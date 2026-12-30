@@ -1,4 +1,6 @@
-﻿using SAM.Core.Mollier;
+﻿// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (c) 2020-2026 Michal Dengusiak & Jakub Ziolkowski and contributors
+using SAM.Core.Mollier;
 using System.Collections.Generic;
 
 namespace SAM.Weather.Mollier
@@ -43,7 +45,7 @@ namespace SAM.Weather.Mollier
             {
                 List<WeatherMollierPoint> weatherMollierPoints = weatherDays[i].WeatherMollierPoints(dateTime.Year, dateTime.Month, dateTime.Day, pressure);
 
-                dateTime.AddDays(1);
+                dateTime = dateTime.AddDays(1);
 
                 if (weatherMollierPoints == null)
                 {

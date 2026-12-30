@@ -1,4 +1,6 @@
-﻿using SAM.Core.Mollier;
+﻿// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (c) 2020-2026 Michal Dengusiak & Jakub Ziolkowski and contributors
+using SAM.Core.Mollier;
 
 namespace SAM.Analytical.Mollier
 {
@@ -16,7 +18,12 @@ namespace SAM.Analytical.Mollier
                 return typeof(CoolingCoil);
             }
 
-            if (mollierProcess is HeatingCoil)
+            if (mollierProcess is FanProcess)
+            {
+                return typeof(Fan);
+            }
+
+            if (mollierProcess is HeatingProcess)
             {
                 return typeof(HeatingCoil);
             }

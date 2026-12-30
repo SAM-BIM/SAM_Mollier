@@ -1,4 +1,6 @@
-﻿using Rhino.Geometry;
+﻿// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (c) 2020-2026 Michal Dengusiak & Jakub Ziolkowski and contributors
+using Rhino.Geometry;
 using SAM.Core.Grasshopper.Mollier;
 using SAM.Core.Mollier;
 using SAM.Geometry.Mollier;
@@ -47,7 +49,7 @@ namespace SAM.Geometry.Grasshopper.Mollier
 
                 if(mollierObject is MollierGroup)
                 {
-                    mollierObjects = ((UIMollierGroup)mollierObject).GetObjects<IMollierGroupable>();
+                    mollierObjects = ((MollierGroup)mollierObject).GetObjects<IMollierGroupable>();
                 }
                 else
                 {

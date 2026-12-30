@@ -333,3 +333,4 @@ ASALocalRun/
 .mfractor/
 
 build_tests/
+build_tests_extensions/

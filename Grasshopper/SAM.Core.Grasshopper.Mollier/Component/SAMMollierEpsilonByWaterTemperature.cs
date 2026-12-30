@@ -77,7 +77,8 @@ namespace SAM.Core.Grasshopper.Mollier
                 return;
             }
 
-            double epsilon = Core.Mollier.Query.Epsilon_ByWaterTemperature(waterTemperature);
+            double specificHeat_Water = Core.Mollier.Query.SpecificHeat_Water(waterTemperature) / 1000;
+            double epsilon = Core.Mollier.Query.Epsilon_ByWaterTemperature(waterTemperature, specificHeat_Water);
             double epsilon_cw0 = Core.Mollier.Query.Epsilon_ByWaterTemperature(waterTemperature);
 
 
@@ -86,7 +87,7 @@ namespace SAM.Core.Grasshopper.Mollier
             {
                 dataAccess.SetData(index, epsilon);
             }
-            index = Params.IndexOfOutputParam("epsilon_h");
+            index = Params.IndexOfOutputParam("epsilon_cw0");
             if (index != -1)
             {
                 dataAccess.SetData(index, Math.Round(epsilon_cw0));

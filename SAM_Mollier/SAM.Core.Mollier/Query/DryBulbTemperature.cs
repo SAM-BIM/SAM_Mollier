@@ -1,4 +1,6 @@
-﻿using System;
+﻿// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (c) 2020-2026 Michal Dengusiak & Jakub Ziolkowski and contributors
+using System;
 
 namespace SAM.Core.Mollier
 {
@@ -252,10 +254,31 @@ namespace SAM.Core.Mollier
                 return double.NaN;
             }
 
-            double pressureRatio = 0.621945 * SaturationVapourPressure(wetBulbTemperature) / (pressure - SaturationVapourPressure(wetBulbTemperature));
+            double saturationVapourPressure = SaturationVapourPressure(wetBulbTemperature);
+            if(double.IsNaN(saturationVapourPressure))
+            {
+                return double.NaN;
+            }
 
+            double pressureRatio = 0.621945 * saturationVapourPressure / (pressure - saturationVapourPressure);
+            if(double.IsNaN(pressureRatio) || double.IsInfinity(pressureRatio))
+            {
+                return double.NaN;
+            }
 
-            return ((1093 - 0.556 * wetBulbTemperature) * pressureRatio + 0.240 * wetBulbTemperature - humidityRatio * (1093 - wetBulbTemperature)) / (0.444 * humidityRatio + 0.240);
+            double denominator = 1.006 + 1.86 * humidityRatio;
+            if(denominator == 0)
+            {
+                return double.NaN;
+            }
+
+            // Invert Query.HumidityRatio_ByWetBulbTemperature (SI ASHRAE equations) for dry-bulb temperature.
+            if(wetBulbTemperature >= 0)
+            {
+                return ((2501 - 2.326 * wetBulbTemperature) * pressureRatio + humidityRatio * (4.186 * wetBulbTemperature - 2501) + 1.006 * wetBulbTemperature) / denominator;
+            }
+
+            return ((2830 - 0.24 * wetBulbTemperature) * pressureRatio + humidityRatio * (2.1 * wetBulbTemperature - 2830) + 1.006 * wetBulbTemperature) / denominator;
         }
 
         /// <summary>

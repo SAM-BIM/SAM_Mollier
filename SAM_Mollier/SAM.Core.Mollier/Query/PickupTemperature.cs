@@ -52,7 +52,7 @@ namespace SAM.Core.Mollier
                 return double.NaN;
             }
 
-            return sfp / density * specificHeatCapacity;
+            return sfp / (density * specificHeatCapacity);
         }
     }
 }

@@ -76,33 +76,23 @@ namespace SAM.Core.Mollier.Tests.Query
         }
 
         [Fact]
-        public void ThreeArgument_MatchesItsImplementedFormula_SfpOverDensityTimesCp()
+        public void ThreeArgument_MatchesHandCalculation_SfpOverDensityTimesCp()
         {
-            // Pins down the three-argument overload's CURRENT formula: sfp / density * specificHeatCapacity,
-            // i.e. (sfp / density) * cp - evaluated left-to-right, cp multiplying rather than dividing.
             double density = 1.2;
             double specificHeatCapacity = 1.005;
 
-            double expected = SpecificFanPower / density * specificHeatCapacity;
+            double expected = SpecificFanPower / (density * specificHeatCapacity);
             double actual = SAM.Core.Mollier.Query.PickupTemperature(SpecificFanPower, density, specificHeatCapacity);
 
             Assert.Equal(expected, actual, 12);
         }
 
         [Fact]
-        public void ThreeArgument_DiffersFromMollierPointOverload_WhenDensityAndCapacityAreNotBothOne()
+        public void ThreeArgument_DefaultProperties_GivesExpectedRise()
         {
-            // Documents a known discrepancy (left unresolved here - out of scope for the fan pickup fix):
-            // the MollierPoint-extension overload divides by (density * cp), this overload divides by density
-            // and then MULTIPLIES by cp, so the two are algebraically different whenever cp != 1/cp - they only
-            // coincide when density*cp == density/cp, which is not the case for real air properties.
-            double density = 1.2;
-            double specificHeatCapacity = 1.005;
+            double actual = SAM.Core.Mollier.Query.PickupTemperature(1.0, 1.2, 1.005);
 
-            double viaDensityAndCapacity = SAM.Core.Mollier.Query.PickupTemperature(SpecificFanPower, density, specificHeatCapacity);
-            double viaMollierPointFormula = SpecificFanPower / (density * specificHeatCapacity);
-
-            Assert.NotEqual(viaMollierPointFormula, viaDensityAndCapacity, 6);
+            Assert.Equal(0.8291873963515757, actual, 9);
         }
 
         [Theory]

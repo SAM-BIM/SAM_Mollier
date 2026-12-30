@@ -97,7 +97,7 @@ namespace SAM.Geometry.Mollier
             }
         }
 
-        public virtual bool FromJsonObject(JsonObject jObject)
+        public override bool FromJsonObject(JsonObject jObject)
         {
             if (jObject == null || !base.FromJsonObject(jObject))
             {
@@ -117,7 +117,7 @@ namespace SAM.Geometry.Mollier
             return true;
         }
         
-        public virtual JsonObject ToJsonObject()
+        public override JsonObject ToJsonObject()
         {
             JsonObject result = base.ToJsonObject();
             if (result == null)

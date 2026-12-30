@@ -166,3 +166,10 @@ jobs:
           path: |
             **\build\*
           if-no-files-found: warn
+
+      - name: Run tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $repo = '${{ env.REPO_NAME }}'
+          dotnet test "$repo\$repo.sln" -c Release --no-build --nologo -v:m

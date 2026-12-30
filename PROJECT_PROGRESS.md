@@ -4,6 +4,16 @@ Last updated: 2026-12-30. Active quarter: `sow/2027-Q1`. Frozen quarter: `sow/20
 
 This file starts the 2027-Q1 record. It does not repeat Q4 history: read the frozen Q4 record with `git show fd59a6ccbdce8bfe212d2574f2d358f01b9ca788:PROJECT_PROGRESS.md`.
 
+## Closeout: SAM_Mollier#17 (JSON round trips preserve derived fields) - 2026-12-30
+
+- **PR/status:** [SAM_Mollier#17](https://github.com/SAM-BIM/SAM_Mollier/pull/17) merged into `sow/2027-Q1` as `f700610f8053d05a304a79b0a18cc99d1f5f71d9` on 2026-12-30, on the owner's instruction. Base `71af0e4f7f676c3d1de4d29b9aa7966fc93f2176`; validated content SHA `93f4feeb62c4a41bf34a15ca471ab55d6fc2e5f2`; final PR head `b67ac4a5b472a28d2197c4c597fcdaf9ea170553`.
+- **Work:** fixed BUG-02/BUG-10 JSON hiding: added `override` to `FromJsonObject`/`ToJsonObject` in `MollierProcess`, `ConstantValueCurve`, `ConstantTemperatureCurve`, `ConstantEnthalpyCurve`, `MollierLine`, `MollierSensibleHeatRatioLine`, `UICoolingProcess`, `UIMollierPoint`, `UIMollierZone`; fixed recursive constant-curve calls; added `JsonObject` constructors to `MollierLine` and `MollierSensibleHeatRatioLine`; added solution-wide "Run tests" step to `.github/workflows/build.yml` and referenced `SAM.Geometry.Mollier` from `SAM.Core.Mollier.Tests`. JSON key names unchanged.
+- **Files changed:** the nine classes above; `.github/workflows/build.yml`; `SAM.Core.Mollier.Tests/SAM.Core.Mollier.Tests.csproj`; new `SAM.Core.Mollier.Tests/Classes/JSONRoundTripTests.cs`; PR record `docs/JSONRoundTrip-PreserveDerivedFields.md`.
+- **Decisions/assumptions:** kept existing JSON keys and field initializers; left pre-existing CS0108 on `MollierGroup.GetEnumerator` unchanged; this PR's CI test step is shared infrastructure for #18/#19.
+- **Validation:** local `dotnet build SAM_Mollier.sln -c Release --no-incremental` 0 errors / 0 CS0114; `dotnet test SAM_Mollier.sln -c Release --no-build --nologo -v:m` 54/54 passed (22 existing + 32 new); pre-fix 7 failed/10 passed. Hosted at PR head: `build` pass (2m46s), `spdx` pass (3s). Post-merge `sow/2027-Q1` build run [52752332968](https://github.com/SAM-BIM/SAM_Mollier/actions/runs/52752332968) passed; log shows "Run tests" ran 54 passed at `f700610f`. This closeout is docs-only `[skip ci]`; no post-closeout build is triggered.
+- **Remaining gaps/risks:** none known. Follow-ups #18/#19 use this PR's test step.
+- **Exact next step:** merge #18 (updated from `sow/2027-Q1` so CI runs its tests), then #19.
+
 ## Closeout: SAM_Mollier#16 (wet-bulb to dry-bulb inverse) - 2026-12-30
 
 - **PR/status:** [SAM_Mollier#16](https://github.com/SAM-BIM/SAM_Mollier/pull/16) merged into `sow/2027-Q1` as `4fe971b1173bc9046dce99cc222fd8952803bd6d` on 2026-12-30, on the owner's instruction. Base `ed8a7246df3f90f7c894b6e4863aec05840429b1`; validated content SHA `e62c647e4ad16503eb096533cd884a82e545d66b`; final PR head `a08c6afbd51de7b75511d68051e4ddba0958c36c`.
